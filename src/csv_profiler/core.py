@@ -7,7 +7,9 @@ def profile_csv(path: str | Path) -> pd.DataFrame:
   
     df = pd.read_csv(path)
     desc = df.describe(include="all").transpose()
+    desc.insert(0, "dtype", df.dtypes.astype(str))
     desc["missing"] = df.isna().sum()
+    desc["missing_pct"] = (df.isna().mean() * 100).round(1)
     return desc
 
 def clean_csv(path: str | Path, drop_duplicates: bool = True) -> pd.DataFrame:

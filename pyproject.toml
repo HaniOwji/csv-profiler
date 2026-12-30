@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-profiler"
+version = "0.1.0"
+description = "Profile and clean CSV files from the command line"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=2.0"]
+license = {text = "MIT"}
+authors = [{name = "Hanieh Owji"}]
+
+[project.scripts]
+csv-profiler = "csv_profiler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
